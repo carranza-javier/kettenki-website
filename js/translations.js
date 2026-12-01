@@ -730,8 +730,8 @@ const translations = {
     keept_credits_app_2: '.',
     keept_license_mit: 'MIT-Lizenz',
     // Blog-Post KeepT (blog/keept.html)
-    keeptpost_title: 'Mein Browser übersetzt eine Sprache. Die Schweiz spricht drei. Also habe ich KeepT gebaut.',
-    keeptpost_subtitle: 'Wie aus einem täglichen Ärgernis mit drei Sprachen eine kleine Open-Source-App wurde, und was ich dabei als Product Owner von Claude Code gelernt habe.',
+    keeptpost_title: 'Endlich hat F1 eine Aufgabe: meinen Bildschirm übersetzen',
+    keeptpost_subtitle: 'Ein kostenloser, lokaler Bildschirmübersetzer für Windows. Drück F1, und jeder Textblock wird genau dort übersetzt, wo er steht, auch wenn eine Seite drei Sprachen mischt.',
     keeptpost_cover_alt: 'KeepT: F1 drücken, Text auswählen und in der eigenen Sprache lesen. Links ein Brief auf Deutsch und Französisch, rechts derselbe Brief auf Englisch',
     ms_store_badge_src: '../img/keept/ms-store-badge-de.svg',
     ms_store_badge_light_src: 'img/keept/ms-store-badge-de-light.svg',
@@ -1522,8 +1522,8 @@ const translations = {
     keept_credits_app_2: '.',
     keept_license_mit: 'MIT License',
     // Blog post KeepT (blog/keept.html)
-    keeptpost_title: 'My browser translates one language. Switzerland speaks three. So I built KeepT.',
-    keeptpost_subtitle: 'How a daily annoyance with three languages turned into a small open source app, and what I learned acting as product owner for Claude Code.',
+    keeptpost_title: 'I finally gave F1 a job: translating my screen',
+    keeptpost_subtitle: 'A free, local screen translator for Windows. Press F1, and every block of text gets translated right where it is, even when a page mixes three languages.',
     keeptpost_cover_alt: 'KeepT: press F1, select any text and read it in your language. On the left a letter in German and French, on the right the same letter in English',
     ms_store_badge_src: '../img/keept/ms-store-badge-en.svg',
     ms_store_badge_light_src: 'img/keept/ms-store-badge-en-light.svg',
