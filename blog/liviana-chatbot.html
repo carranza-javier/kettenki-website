@@ -6,7 +6,7 @@
 
   <!-- SEO Meta Tags -->
   <title>Ein Nachmittag, null Zeilen Code: Wie ich mit Claude Code und AWS Bedrock einen Chatbot gebaut habe - Blog | KettenKI</title>
-  <meta name="description" content="Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die vier Prompts und was schiefging.">
+  <meta name="description" content="Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die drei Prompts und was schiefging.">
   <meta name="keywords" content="Liviana, Chatbot, KI, Claude Code, AWS Bedrock, Lambda, DynamoDB, Serverless, Javier Carranza">
   <meta name="author" content="Javier Carranza - KettenKI">
   <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kettenki.com/blog/liviana-chatbot">
   <meta property="og:title" content="One afternoon, zero lines of code: how I built a chatbot with Claude Code and AWS Bedrock | Javier Carranza">
-  <meta property="og:description" content="How Liviana, the cat on kettenki.com, came together in one afternoon: the decisions behind her, the architecture, the four prompts and what went wrong.">
+  <meta property="og:description" content="How Liviana, the cat on kettenki.com, came together in one afternoon: the decisions behind her, the architecture, the three prompts and what went wrong.">
   <meta property="og:image" content="https://kettenki.com/blog/img/liviana/liviana-architecture.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="995">
@@ -69,7 +69,7 @@
     <section class="container blog-post">
       <div class="blog-post-header fade-in">
         <h1 class="blog-post-title" data-i18n="livianapost_title">Ein Nachmittag, null Zeilen Code: Wie ich mit Claude Code und AWS Bedrock einen Chatbot gebaut habe</h1>
-        <p class="blog-post-subtitle" data-i18n="livianapost_subtitle">Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die vier Prompts und was schiefging.</p>
+        <p class="blog-post-subtitle" data-i18n="livianapost_subtitle">Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die drei Prompts und was schiefging.</p>
         <div class="blog-post-meta">
           <span data-i18n="livianapost_date">1. Dezember 2026</span>
           <span class="tech-badge" data-i18n="blog_filter_ai">KI</span>
@@ -103,24 +103,24 @@
         <p data-i18n="livianapost_p15">Fehlalarm. Immerhin haben die Warnungen funktioniert.</p>
 
         <h2 data-i18n="livianapost_h4">Die Prompts, die ich verwendet habe</h2>
-        <p data-i18n="livianapost_p16">Ich habe vier Prompts verwendet, alle ursprünglich auf Spanisch geschrieben. Hier stehen die gekürzten englischen Fassungen.</p>
+        <p data-i18n="livianapost_p16">Drei Prompts haben den Grossteil der Arbeit erledigt, alle auf Spanisch geschrieben. Hier stehen gekürzte englische Fassungen.</p>
         <p data-i18n="livianapost_p17">Der erste hat das Backend in drei Phasen gebaut, von einem lokalen Mock bis zur API-Dokumentation:</p>
         <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt1">This repo will hold the whole Liviana backend.
 The website widget lives in another repo.
 
 I attach the architecture document with all decisions.
 Follow it. If something is missing, use your judgment
-and document the decision unless it affects cost,
-security or architecture.
+and document the decision, unless it affects cost,
+security or architecture. Then ask me.
 
 Phase 1: build and test everything locally using mocks.
-Phase 2: deploy the real AWS infrastructure.
+Phase 2: write the real AWS infrastructure.
 Phase 3: document the API contract in API.md.
 
-Run all three phases without stopping for confirmation.
-Keep client-specific settings in configuration.</code></pre>
-        <p data-i18n="livianapost_p18">Der zweite Prompt hat meinen Fehler aus der ersten Session behoben. Ich habe das Architekturdokument angehängt und Claude Code gebeten, es mit seinen eigenen Entscheidungen abzugleichen und jede Abweichung zu korrigieren.</p>
-        <p data-i18n="livianapost_p19">Der dritte Prompt hat das Backend in Produktion gebracht:</p>
+Keep client-specific settings in configuration.
+At the end, give me a full summary: what you built,
+how to test it and every decision you made yourself.</code></pre>
+        <p data-i18n="livianapost_p19">Der zweite hat es in Produktion gebracht:</p>
         <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt2">The backend is built and tested, but nothing is deployed
 and there is no git yet. I have enabled Haiku in Bedrock.
 
@@ -132,8 +132,9 @@ and there is no git yet. I have enabled Haiku in Bedrock.
    Show me the questions and answers. Test rate limits.
 5. Push to a public GitHub repo.
 
-Run everything without stopping.</code></pre>
-        <p data-i18n="livianapost_p20">Der vierte Prompt hat am nächsten Morgen das Widget gebaut, im Website-Repo. Diesmal wollte ich das Design sehen, bevor irgendetwas angeschlossen wird:</p>
+At the end, tell me what is deployed, how the answers
+look and what I still have to do by hand.</code></pre>
+        <p data-i18n="livianapost_p20">Der dritte hat am nächsten Morgen das Widget gebaut, im Website-Repo:</p>
         <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt3">The cat is the chat button itself, floating in the bottom
 right corner. Use the existing cat images, one per language.
 Only on business pages, not blog or portfolio.
@@ -146,7 +147,15 @@ the design. Don't continue until I approve it.
 Then connect the API, keep the sessionId in localStorage,
 handle the errors documented in API.md and add it
 to the pages. Test the whole flow in the browser.</code></pre>
-        <p data-i18n="livianapost_p21">Ich habe Claude Code die Phasen durchlaufen lassen, ohne dass es mich bei jedem Schritt fragt. Freigeben wollte ich nur das Design des Widgets. Tests können prüfen, ob Code funktioniert. Ob eine Katze auf einer dunklen Seite gut aussieht, ist eine andere Frage.</p>
+        <p data-i18n="livianapost_p21">Innerhalb eines Prompts hat Claude Code die Phasen selbstständig durchlaufen und jede Entscheidung festgehalten, die es getroffen hat. Zwischen den Prompts habe ich angehalten, seine Zusammenfassung gelesen und die Arbeit geprüft, bevor ich ihm den nächsten gegeben habe.</p>
+
+        <h2 data-i18n="livianapost_h4b">Die Arbeit prüfen</h2>
+        <p data-i18n="livianapost_c1">Dass Claude Code den Code geschrieben hat, hiess nicht, dass ich ihn einfach übernommen habe.</p>
+        <p data-i18n="livianapost_c2">Nach jeder Session habe ich als Erstes die Liste der Entscheidungen gelesen, die es selbst getroffen hatte. An dieser Liste habe ich gemerkt, dass es der alten Spezifikation gefolgt war statt meinem Plan.</p>
+        <p data-i18n="livianapost_c3">Die Antworten habe ich auch nicht den Tests überlassen. Vor dem Livegang wollte ich echte Fragen und echte Antworten sehen und habe jede einzelne gelesen. In dieser Runde sind die Probleme aus dem nächsten Abschnitt aufgetaucht.</p>
+        <p data-i18n="livianapost_c4">Manche Schritte konnte nur ich erledigen: das E-Mail-Abo für die Warnungen bestätigen, das Design des Widgets freigeben, bevor es an irgendetwas angeschlossen war, und die AWS-Kosten prüfen, als die Budgetwarnung kam.</p>
+        <p data-i18n="livianapost_c5">Dann habe ich Liviana selbst auf der Live-Seite benutzt, so wie es ein Besucher tun würde, und Verhalten gefunden, das kein Test abgedeckt hatte.</p>
+        <p data-i18n="livianapost_c6">Zum Schluss habe ich das fertige Setup in einer separaten Session auf Sicherheit prüfen lassen, in einer, die nichts davon geschrieben hatte. Ein Werkzeug, das seine eigene Arbeit prüft, ersetzt keine unabhängige Prüfung.</p>
 
         <h2 data-i18n="livianapost_h5">Was schiefging</h2>
         <p data-i18n="livianapost_p22">Claude Code hat 46 Tests geschrieben, und alle waren grün. Dann habe ich das echte Modell getestet.</p>
