@@ -97,7 +97,7 @@ URLs resultantes: `/portfolio/`, `/portfolio/railtrack-manager.html`, `/blog/`.
   - 3-4 badges de stack (mismo estilo visual que badges de tecnología en `services.html`)
   - Badges de tipo, en dos ejes independientes (no una escala única):
     - **Eje 1, Propiedad** (siempre uno de los dos): 🎓 **Eigenes Projekt** vs. 🤝 **Kundenprojekt** (encargo de cliente).
-    - **Eje 2, Estado** (opcional, solo si aplica): 🚀 **In Produktion**, o 🧪 **Pre-Release** para un proyecto publicado pero aún no estable (KeepT 0.9.x). Pre-Release en ámbar, para no confundirse con los verdes.
+    - **Eje 2, Estado** (opcional, solo si aplica): 🚀 **In Produktion**, o 🧪 **Pre-Release** para un proyecto publicado pero aún no estable. Pre-Release en ámbar, para no confundirse con los verdes.
     - Ejemplo: RailTrack Manager → solo Eigenes Projekt. Spicy Feedback Tool → Kundenprojekt + In Produktion (los dos a la vez).
     - Colores: Eigenes Projekt en verde, Kundenprojekt en azul, In Produktion en verde/esmeralda (distinto del verde de Eigenes Projekt, para que no se confundan si coinciden en la misma tarjeta).
   - Link a la ficha completa
@@ -145,7 +145,7 @@ Basado en investigación de mejores prácticas 2026: 3-6 proyectos curados super
 4. **Liviana**, chatbot propio **en producción sobre kettenki.com**, repo público. La evidencia más fuerte del portfolio y la única que el visitante puede usar en la misma visita: es a la vez producto y demo de sí misma (ver 7.1). El interés técnico no está en el prompt sino en exponer un modelo de lenguaje sin login sin que te vacíen la cuenta. ✅ Completado.
 5. **mini-midoffice**, repo propio, migración Spring 5→6 documentada y tageada en Git (preparado en contexto Umbrella AG). ✅ Completado.
 6. **La Guitarrita** (laguitarrita.ch), proyecto propio en producción, sin recorrido de pantallas ni arquitectura porque el reto fue de diseño y no técnico. ✅ Completado.
-7. **KeepT**, app propia gratuita y open source para Windows (traduce texto de la pantalla con F1), repo público, MIT, **pre-release 0.9.x**: decirlo siempre, la 1.0.0 será el lanzamiento oficial y firmado. Tiene además página de descarga en el sitio comercial (`/keept`, tema oscuro). ✅ Completado.
+7. **KeepT**, app propia gratuita y open source para Windows (traduce texto de la pantalla con F1), repo público, MIT, **en la Microsoft Store** (firmada por Microsoft, actualizaciones automáticas) desde el 2026-12-01: la Store es la descarga principal, GitHub el enlace secundario, sin "Pre-Release" en ninguna página. Tiene además página de descarga en el sitio comercial (`/keept`, tema oscuro). ✅ Completado.
 
 *(Descartado)* Fandango, complementa a Bambera. SBB/TIP2, sin repo propio, mejor tratado como post de blog (reflexión de arquitectura) que como ficha de portfolio.
 

@@ -3583,3 +3583,13 @@ body.theme-light .blog-post p a:hover {
 .ms-store-badge--primary img {
   height: 56px;
 }
+
+/* Auf der dunklen Download-Seite /keept: die helle Badge-Variante von
+   Microsoft, gross und mittig, als einziger Download-Knopf. */
+.ms-store-badge--hero {
+  margin-bottom: var(--spacing-sm);
+}
+
+.ms-store-badge--hero img {
+  height: 64px;
+}
