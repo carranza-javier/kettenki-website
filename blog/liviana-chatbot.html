@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>Ein Nachmittag, null Zeilen Code: Wie ich mit Claude Code und AWS Bedrock einen Chatbot gebaut habe - Blog | KettenKI</title>
+  <meta name="description" content="Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die vier Prompts und was schiefging.">
+  <meta name="keywords" content="Liviana, Chatbot, KI, Claude Code, AWS Bedrock, Lambda, DynamoDB, Serverless, Javier Carranza">
+  <meta name="author" content="Javier Carranza - KettenKI">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kettenki.com/blog/liviana-chatbot">
+  <meta property="og:title" content="One afternoon, zero lines of code: how I built a chatbot with Claude Code and AWS Bedrock | Javier Carranza">
+  <meta property="og:description" content="How Liviana, the cat on kettenki.com, came together in one afternoon: the decisions behind her, the architecture, the four prompts and what went wrong.">
+  <meta property="og:image" content="https://kettenki.com/blog/img/liviana/liviana-architecture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="995">
+
+  <link rel="canonical" href="https://kettenki.com/blog/liviana-chatbot">
+  <link rel="alternate" hreflang="de" href="https://kettenki.com/blog/liviana-chatbot">
+  <link rel="alternate" hreflang="en" href="https://kettenki.com/blog/liviana-chatbot">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+</head>
+<body class="theme-light">
+  <header>
+    <nav>
+      <div class="logo-group">
+        <a href="../index" class="logo">KettenKI</a>
+        <span class="logo-subtitle" data-i18n="logo_subtitle">Javier Carranza</span>
+      </div>
+
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="/portfolio/" data-i18n="nav_portfolio">Portfolio</a></li>
+        <li><a href="/blog/" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="../contact?from=blog" data-i18n="nav_contact">Kontakt</a></li>
+
+        <li class="lang-selector">
+          <button class="lang-option active" data-lang="de" onclick="setLanguage('de')">DE</button>
+          <button class="lang-option" data-lang="en" onclick="setLanguage('en')">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container blog-post">
+      <div class="blog-post-header fade-in">
+        <h1 class="blog-post-title" data-i18n="livianapost_title">Ein Nachmittag, null Zeilen Code: Wie ich mit Claude Code und AWS Bedrock einen Chatbot gebaut habe</h1>
+        <p class="blog-post-subtitle" data-i18n="livianapost_subtitle">Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die vier Prompts und was schiefging.</p>
+        <div class="blog-post-meta">
+          <span data-i18n="livianapost_date">1. Dezember 2026</span>
+          <span class="tech-badge" data-i18n="blog_filter_ai">KI</span>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <p><span data-i18n="livianapost_p1_1">Unten rechts auf </span><a href="../" data-i18n="livianapost_p1_2">kettenki.com</a><span data-i18n="livianapost_p1_3"> sitzt eine Katze. Sie heisst Liviana. Klick sie an und frag sie, was KettenKI macht. Sie antwortet, merkt sich die letzten paar Nachrichten und kostet mich, solange niemand mit ihr spricht, nichts an Modellnutzung.</span></p>
+        <p data-i18n="livianapost_p2">Gebaut habe ich sie an einem Freitagnachmittag im August. Ich habe keine einzige Zeile Code geschrieben. Das hat Claude Code übernommen. Ich habe die Entscheidungen getroffen. Das Widget kam am nächsten Morgen dazu.</p>
+
+        <h2 data-i18n="livianapost_h1">Erst die Entscheidungen, dann der Code</h2>
+        <p data-i18n="livianapost_p3">Bevor ich Claude Code geöffnet habe, habe ich mich mit Claude in einem normalen Chat hingesetzt und die Architektur ausgearbeitet: welche AWS-Dienste ich nutze, wie ich mit dem Gesprächsverlauf umgehe, was der Bot kosten darf und wie ich verhindere, dass ihn jemand missbraucht.</p>
+        <p data-i18n="livianapost_p4">Das alles habe ich in einem kurzen Architekturdokument festgehalten, mit einer Begründung für jede Entscheidung.</p>
+        <p data-i18n="livianapost_p5">In der ersten Session habe ich dann tatsächlich vergessen, Claude Code dieses Dokument zu geben. Die Lücken hat es mit einer alten Spezifikation gefüllt, die es in meinem Website-Repo gefunden hat. Die meisten seiner Entscheidungen waren sinnvoll, aber es waren nicht meine. Als ich ihm das Dokument gegeben habe, hat es fünf Abweichungen gefunden und korrigiert.</p>
+        <p data-i18n="livianapost_p6">Was ich daraus gelernt habe: Ein Werkzeug, das so schnell baut, verstärkt alles, was du ihm gibst, auch vage Anweisungen. Wenn du die Entscheidungen nicht triffst, trifft es sie für dich.</p>
+
+        <h2 data-i18n="livianapost_h2">Was hinter der Katze steckt</h2>
+        <p data-i18n="livianapost_p7">Nichts besonders Ausgefallenes. Das Widget schickt eine Nachricht und eine Session-ID an API Gateway. Eine Lambda-Funktion in Python verarbeitet die Anfrage, und Claude Haiku 4.5 auf Bedrock erzeugt die Antwort.</p>
+        <figure class="blog-figure">
+          <a href="img/liviana/liviana-architecture.svg" target="_blank" rel="noopener"><img src="img/liviana/liviana-architecture.svg" width="960" height="796" loading="lazy" class="context-hero-img blog-diagram" alt="Architektur von Liviana: Widget, API Gateway, Lambda, S3, DynamoDB, Bedrock und Monitoring" data-i18n-alt="livianapost_img_alt"></a>
+        </figure>
+        <p data-i18n="livianapost_p8">Zwei Dinge habe ich bewusst einfach gehalten.</p>
+        <p><strong data-i18n="livianapost_p9_lead">Gedächtnis.</strong><span data-i18n="livianapost_p9"> Statt bei jeder Anfrage das ganze Gespräch mitzuschicken, behält Liviana nur die letzten paar Wortwechsel in DynamoDB. Ältere Nachrichten fallen weg, und nach ein, zwei Tagen läuft die Session ab. Für einen Chatbot auf einer Website reicht das, und es hält den Tokenverbrauch niedrig.</span></p>
+        <p><strong data-i18n="livianapost_p10_lead">Wissen.</strong><span data-i18n="livianapost_p10"> RAG habe ich nicht verwendet. Alles, was Liviana über KettenKI wissen muss, passt in ein paar Absätze. Darum liegt es als JSON-Datei in S3 und kommt direkt in den Prompt. Wenn sich etwas ändert, passe ich die Datei an. Keine Embeddings, keine Vektordatenbank, kein neues Deployment.</span></p>
+        <p data-i18n="livianapost_p11">Bei Bambera, meinem anderen Assistenten, der ein ganzes Betriebshandbuch lesen muss, ergibt RAG Sinn. Hier wäre es mit Kanonen auf Spatzen geschossen gewesen.</p>
+
+        <h2 data-i18n="livianapost_h3">Die Kosten im Griff behalten</h2>
+        <p data-i18n="livianapost_p12">Ein öffentlicher Chatbot ohne Login kann teuer werden, wenn jemand beschliesst, ihn auszunutzen. AWS WAF wäre eine Option gewesen, aber für eine kleine Website wollte ich keine weiteren fixen Kosten pro Monat.</p>
+        <p data-i18n="livianapost_p13">Stattdessen habe ich auf Throttling in API Gateway gesetzt, auf ein Nachrichtenlimit pro Besucher, eine Tagesgrenze für Modellaufrufe, eine Grenze dafür, wie viele Anfragen gleichzeitig laufen, und auf Warnungen per E-Mail. Ist das Tageslimit erreicht, antwortet Liviana einfach nicht mehr, bis es zurückgesetzt wird.</p>
+        <p data-i18n="livianapost_p14">Am selben Abend kam meine erste Budgetwarnung von AWS. Ich dachte, jemand hätte den Endpunkt gefunden. Dabei galt sie für das ganze Konto, mit anderen Diensten und einem Tag voller Deployments und Tests.</p>
+        <p data-i18n="livianapost_p15">Fehlalarm. Immerhin haben die Warnungen funktioniert.</p>
+
+        <h2 data-i18n="livianapost_h4">Die Prompts, die ich verwendet habe</h2>
+        <p data-i18n="livianapost_p16">Ich habe vier Prompts verwendet, alle ursprünglich auf Spanisch geschrieben. Hier stehen die gekürzten englischen Fassungen.</p>
+        <p data-i18n="livianapost_p17">Der erste hat das Backend in drei Phasen gebaut, von einem lokalen Mock bis zur API-Dokumentation:</p>
+        <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt1">This repo will hold the whole Liviana backend.
+The website widget lives in another repo.
+
+I attach the architecture document with all decisions.
+Follow it. If something is missing, use your judgment
+and document the decision unless it affects cost,
+security or architecture.
+
+Phase 1: build and test everything locally using mocks.
+Phase 2: deploy the real AWS infrastructure.
+Phase 3: document the API contract in API.md.
+
+Run all three phases without stopping for confirmation.
+Keep client-specific settings in configuration.</code></pre>
+        <p data-i18n="livianapost_p18">Der zweite Prompt hat meinen Fehler aus der ersten Session behoben. Ich habe das Architekturdokument angehängt und Claude Code gebeten, es mit seinen eigenen Entscheidungen abzugleichen und jede Abweichung zu korrigieren.</p>
+        <p data-i18n="livianapost_p19">Der dritte Prompt hat das Backend in Produktion gebracht:</p>
+        <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt2">The backend is built and tested, but nothing is deployed
+and there is no git yet. I have enabled Haiku in Bedrock.
+
+1. Initialise git and commit. Check for secrets.
+2. Lock CORS to https://kettenki.com and verify
+   the inference profile in eu-central-1.
+3. Deploy.
+4. Test the real API in German, English and Spanish.
+   Show me the questions and answers. Test rate limits.
+5. Push to a public GitHub repo.
+
+Run everything without stopping.</code></pre>
+        <p data-i18n="livianapost_p20">Der vierte Prompt hat am nächsten Morgen das Widget gebaut, im Website-Repo. Diesmal wollte ich das Design sehen, bevor irgendetwas angeschlossen wird:</p>
+        <pre class="blog-prompt blog-prompt--code"><code data-i18n="livianapost_prompt3">The cat is the chat button itself, floating in the bottom
+right corner. Use the existing cat images, one per language.
+Only on business pages, not blog or portfolio.
+
+Use the site's dark colours and Liviana's cyan accent.
+
+First, build the widget with fake replies and show me
+the design. Don't continue until I approve it.
+
+Then connect the API, keep the sessionId in localStorage,
+handle the errors documented in API.md and add it
+to the pages. Test the whole flow in the browser.</code></pre>
+        <p data-i18n="livianapost_p21">Ich habe Claude Code die Phasen durchlaufen lassen, ohne dass es mich bei jedem Schritt fragt. Freigeben wollte ich nur das Design des Widgets. Tests können prüfen, ob Code funktioniert. Ob eine Katze auf einer dunklen Seite gut aussieht, ist eine andere Frage.</p>
+
+        <h2 data-i18n="livianapost_h5">Was schiefging</h2>
+        <p data-i18n="livianapost_p22">Claude Code hat 46 Tests geschrieben, und alle waren grün. Dann habe ich das echte Modell getestet.</p>
+        <p data-i18n="livianapost_p23">Die Antworten waren zu lang, voller langer Gedankenstriche (die ich nicht ausstehen kann) und sprachen die Leute mal so, mal anders an. Die Tests liefen mit einem Fake-Modell, das nur auf Schlüsselwörter reagierte, darum ist nichts davon aufgefallen.</p>
+        <p data-i18n="livianapost_p24">Claude Code hat den Prompt korrigiert und neu deployt. Ein Mock testet deine Logik, nie dein Modell.</p>
+        <p data-i18n="livianapost_p25">Ausserdem bin ich bei AWS an ein Kontingent gestossen. Mein neues Konto hatte eine Beschränkung bei der Nebenläufigkeit, die den geplanten Wert nicht zuliess. Claude Code hat die Einstellung optional gemacht, damit das Deployment weiterlaufen konnte, die Erhöhung beantragt und mir gesagt, was noch fehlt. AWS hat sie am selben Abend genehmigt.</p>
+
+        <h2 data-i18n="livianapost_h6">Und, war es schwierig?</h2>
+        <p data-i18n="livianapost_p26">Eigentlich nicht. Das Code-Schreiben war nicht der langsame Teil. Langsam war die Entscheidung, was ich baue, wie es sich verhalten soll und was ich nicht baue.</p>
+        <p data-i18n="livianapost_p27">Den ersten Teil des Nachmittags habe ich mit diesen Entscheidungen verbracht. Das hat mir wahrscheinlich mehr Zeit gespart als jeder Prompt danach.</p>
+        <p><span data-i18n="livianapost_p28_1">Wenn du ein Studio, eine Praxis oder eine Schule führst und jeden Tag dieselben fünf Fragen beantwortest, ist die Katze auf </span><a href="../" data-i18n="livianapost_p28_2">kettenki.com</a><span data-i18n="livianapost_p28_3"> ein Beispiel, das wirklich läuft. Frag sie etwas, und dann </span><a href="../contact" data-i18n="livianapost_p28_4">schreib mir</a><span data-i18n="livianapost_p28_5">.</span></p>
+        <p><span data-i18n="livianapost_p29_1">Der Code liegt auf </span><a href="https://github.com/carranza-javier/kettenki-liviana" target="_blank" rel="noopener noreferrer" data-i18n="livianapost_p29_2">GitHub</a><span data-i18n="livianapost_p29_3">, falls du einen Blick unter die Haube werfen willst.</span></p>
+      </div>
+
+      <div class="product-cta fade-in">
+        <a href="index" data-i18n="cta_back_to_blog">← Zurück zum Blog</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container-footer">
+      <nav class="footer-nav footer-legal" aria-labelledby="footer-legal-label">
+        <h2 id="footer-legal-label" class="visually-hidden" data-i18n="footer_legal_label">Rechtliches</h2>
+        <a href="../impressum" data-i18n="footer_imprint">Impressum</a>
+        <a href="../datenschutz" data-i18n="footer_privacy">Datenschutz</a>
+      </nav>
+      <p data-i18n="footer_text">© 2026 KettenKI. Entwickelt mit Präzision.</p>
+    </div>
+  </footer>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -2771,6 +2771,20 @@ img.portfolio-thumbnail-placeholder {
   color: var(--color-text);
 }
 
+/* Variant for prompts whose line breaks are laid out like code (first used in
+   the Liviana post): lines keep their shape, and a line that does not fit
+   scrolls sideways inside the box instead of wrapping. */
+.blog-post .blog-prompt--code {
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-post .blog-prompt--code code {
+  font-size: 0.85rem;
+}
+
 /* ============================================
    ABOUT -> PORTFOLIO CALLOUT
    ============================================ */
