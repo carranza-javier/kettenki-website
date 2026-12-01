@@ -2706,6 +2706,17 @@ img.portfolio-thumbnail-placeholder {
   margin: 0 auto;
 }
 
+/* Blog post content is fully visible on load, no scroll-reveal, same as
+   the portfolio fichas (.product-detail). The whole article body is one
+   .fade-in block, and the observer needs 10% of it on screen: on a long
+   post that is more than a desktop window, so the page stayed blank under
+   the title until you scrolled. Pure CSS, so it also holds without JS. */
+.blog-post .fade-in {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .blog-post-title {
   font-size: clamp(2rem, 4vw, 2.75rem);
   margin-bottom: var(--spacing-xs);
