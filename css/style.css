@@ -3564,3 +3564,22 @@ body.theme-light .blog-post p a:hover {
   font-size: 0.9rem;
   color: var(--color-text-secondary, #666);
 }
+
+/* Offizielles Badge "Get it from Microsoft" / "Vom Microsoft Store herunterladen"
+   (KeepT im Microsoft Store), lokal unter img/keept/, damit kein Aufruf an
+   einen weiteren Dritten geht. Im Blog-Post unter "Stand", in der Fiche als
+   Hauptknopf vor dem GitHub-Link. Grösse nach Microsofts Vorgabe, nicht
+   verzerrt; die Sprache wechselt über data-i18n-src. */
+.ms-store-badge a {
+  display: inline-block;
+  line-height: 0;
+}
+
+.ms-store-badge img {
+  height: 48px;
+  width: auto;
+}
+
+.ms-store-badge--primary img {
+  height: 56px;
+}

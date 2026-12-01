@@ -774,6 +774,7 @@ site), a cookie banner (no cookies).
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v23 (2026-12-01) — **KeepT is on the Microsoft Store** (`https://apps.microsoft.com/detail/9MTGVFWM8VS1`). The official Microsoft badge is the primary download on the portfolio case study, GitHub the secondary link. Badge text follows Microsoft exactly: EN *"Get it from Microsoft"*, DE *"Vom Microsoft Store herunterladen"*; the same words are the link text in the blog post. Blog "Where it stands" / "Stand" now says signed by Microsoft with automatic updates (EN wording Javi's). **SignPath and the rejected code-signing request are gone from every page**, do not bring them back. The v22 note about the prepared SignPath line no longer applies.
 - v22 (2026-11-25) — **KeepT gets a download page at `/keept`** (dark commercial design, not in the nav,
   linked from its portfolio case study). Free, open source, so "kostenlos" is allowed here; this is not an
   offer and not the security service. Always says **pre-release** (0.9.x) and that the installer is not
