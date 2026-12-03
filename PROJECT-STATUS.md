@@ -1,6 +1,6 @@
 # KettenKI — Project Status
 
-_Letzte Aktualisierung: 2026-12-03 (Liviana-Aufnahme: 2 s am Anfang gekürzt, Handy-Fassung neu auf das Chatfenster zugeschnitten, neue Bildunterschrift; davor Gesprächsaufnahme im Blog-Post und in der Fiche)_
+_Letzte Aktualisierung: 2026-12-03 (Liviana-Post hat einen neuen Titel; davor Liviana-Aufnahme gekürzt und Handy-Fassung neu zugeschnitten)_
 
 > **Hinweis:** Dieses Dokument wird laufend aktualisiert, sobald sich am Projektstand etwas ändert. Bei jedem Fortschritt (erledigt, blockiert, neu offen) bitte hier nachführen, nicht nur in `SPEC.md`.
 
@@ -14,6 +14,8 @@ Bezieht sich auf `SPEC.md` (Portfolio, Blog & Chatbot).
 - **Sprachen: nur DE + EN, Deutsch als Default.** Die Seite hat keine spanische Version. Planungsgespräche mit Javi laufen auf Spanisch, der Seiteninhalt niemals. Spanischer Copy-Text ist Entwurf und muss mit `data-i18n`-Keys nach DE/EN übersetzt werden.
 
 ## Erledigt
+
+- [x] **Liviana-Post neu betitelt** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht). DE "Meine Website hat jetzt eine Katze. Sie beantwortet Fragen.", EN "My website has a cat now. She answers questions." (vorher "Ein Nachmittag, null Zeilen Code ..."). Geändert: Key `livianapost_title` (DE/EN, trägt H1 des Posts und den Eintrag in `blog/index.html`), der deutsche Rückfalltext in beiden HTML-Dateien, `<title>` (deutsch, wird wie bei allen Posts nicht übersetzt) und `og:title` (englisch, wie bei den anderen Posts). Ein `twitter:title` gibt es auf keinem Blog-Post, keiner wurde ergänzt. URL `liviana-chatbot`, Untertitel und Beschreibung unverändert. Geprüft mit Chrome headless in DE und EN bei 1440 und 390 px, Post und Blog-Index, kein waagrechtes Scrollen.
 
 - [x] **Liviana-Aufnahme nachgebessert** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht).
   - **Gekürzt:** die ersten 2 s (Seite steht still, bevor der Chat aufgeht) in beiden Fassungen, sonst nichts; beide jetzt 51.2 s. Im Original liegt bei 2 s kein Schlüsselbild (die liegen bei 0, 9.3, 17.9 s ...), ein genauer Schnitt geht deshalb nur mit Neukodierung: `liviana-chat.mp4` ist jetzt aus Javis Original neu kodiert (H.264 CRF 20, 779 KB statt 917 KB, erstes Bild weicht im Mittel 0.13 von 255 vom Original bei 2 s ab). Das Original selbst liegt im Git-Verlauf (Commit `0e1b177`).
@@ -640,7 +642,7 @@ _Aktuell keine offenen Blocker für RailTrack Manager — Screenshots sind gelie
    Die Abschnittsform (`aspect-ratio: 16 / 9`) und der Abstand zum Angebot gelten dagegen als abgenommen.
 3. **Javi liest die deutsche Fassung von `railtrack_context` in `js/translations.js` gegen** (der literarische Einstieg "Als Liebhaber von Zügen und Schweizer Pünktlichkeit…" — bewusst nicht flach übersetzt, aber noch nicht von Javi freigegeben).
 4. **Liviana ist live.** Javi geht am besten einmal selbst mit dem Handy und am Rechner über die sieben kommerziellen Seiten und stellt ein paar echte Fragen. Bei Arbeiten am Widget gilt weiter: von `localhost` aus antwortet die API nicht (`AllowedOrigin` ist `https://kettenki.com`), für die Optik `?mock=true` anhängen.
-5. **Alle 7 Portfolio-Fichen sind vollständig**, KeepT als siebte seit dem 2026-11-25 (Grenze in `SPEC.md` 5.3 auf sieben angehoben). KeepT ist live seit dem 2026-11-25. **Live sind zwei Blog-Posts** (Canary-Migration und Clean Code), ein dritter ("Die Seiten wechseln", Tag KI) ist fertig und wartet auf Javis Freigabe zum Deployen; der dritte (Responsible Disclosure) ist fertig, liegt auf `draft/responsible-disclosure` und wartet darauf, dass das Fix-Release des betroffenen Projekts erscheint, siehe Erledigt und Offen. Seit dem 2026-12-01 ist der Liviana-Post ("Ein Nachmittag, null Zeilen Code") live; offen ist, dass Javi die deutsche Fassung und den von Claude geschriebenen Untertitel gegenliest. Nächster inhaltlicher Block ist ein weiterer Blog-Post.
+5. **Alle 7 Portfolio-Fichen sind vollständig**, KeepT als siebte seit dem 2026-11-25 (Grenze in `SPEC.md` 5.3 auf sieben angehoben). KeepT ist live seit dem 2026-11-25. **Live sind zwei Blog-Posts** (Canary-Migration und Clean Code), ein dritter ("Die Seiten wechseln", Tag KI) ist fertig und wartet auf Javis Freigabe zum Deployen; der dritte (Responsible Disclosure) ist fertig, liegt auf `draft/responsible-disclosure` und wartet darauf, dass das Fix-Release des betroffenen Projekts erscheint, siehe Erledigt und Offen. Seit dem 2026-12-01 ist der Liviana-Post (seit dem 2026-12-03 "Meine Website hat jetzt eine Katze. Sie beantwortet Fragen.") live; offen ist, dass Javi die deutsche Fassung und den von Claude geschriebenen Untertitel gegenliest. Nächster inhaltlicher Block ist ein weiterer Blog-Post.
 
 ## Offen (noch nicht begonnen)
 

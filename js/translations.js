@@ -827,7 +827,7 @@ const translations = {
     livianapost_p29_1: 'Der Code liegt auf ',
     livianapost_p29_2: 'GitHub',
     livianapost_p29_3: ', falls du einen Blick unter die Haube werfen willst.',
-    livianapost_title: 'Ein Nachmittag, null Zeilen Code: Wie ich mit Claude Code und AWS Bedrock einen Chatbot gebaut habe',
+    livianapost_title: 'Meine Website hat jetzt eine Katze. Sie beantwortet Fragen.',
     livianapost_subtitle: 'Wie Liviana, die Katze auf kettenki.com, an einem Nachmittag entstanden ist: die Entscheidungen dahinter, die Architektur, die drei Prompts und was schiefging.',
     livianapost_date: '1. Dezember 2026',
   },
@@ -1621,7 +1621,7 @@ const translations = {
     livianapost_p29_1: 'The code is on ',
     livianapost_p29_2: 'GitHub',
     livianapost_p29_3: ' if you\'d like to look under the hood.',
-    livianapost_title: 'One afternoon, zero lines of code: how I built a chatbot with Claude Code and AWS Bedrock',
+    livianapost_title: 'My website has a cat now. She answers questions.',
     livianapost_subtitle: 'How Liviana, the cat on kettenki.com, came together in one afternoon: the decisions behind her, the architecture, the three prompts and what went wrong.',
     livianapost_date: 'December 1, 2026',
   }
