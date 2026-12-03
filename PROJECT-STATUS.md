@@ -1,6 +1,6 @@
 # KettenKI — Project Status
 
-_Letzte Aktualisierung: 2026-12-03 (Gesprächsaufnahme mit Liviana im Blog-Post und in der Fiche; davor KeepT: Blog-Post und Fiche überarbeitet, hybrides OCR, Vorher/Nachher-Bilder)_
+_Letzte Aktualisierung: 2026-12-03 (Liviana-Aufnahme: 2 s am Anfang gekürzt, Handy-Fassung neu auf das Chatfenster zugeschnitten, neue Bildunterschrift; davor Gesprächsaufnahme im Blog-Post und in der Fiche)_
 
 > **Hinweis:** Dieses Dokument wird laufend aktualisiert, sobald sich am Projektstand etwas ändert. Bei jedem Fortschritt (erledigt, blockiert, neu offen) bitte hier nachführen, nicht nur in `SPEC.md`.
 
@@ -14,6 +14,14 @@ Bezieht sich auf `SPEC.md` (Portfolio, Blog & Chatbot).
 - **Sprachen: nur DE + EN, Deutsch als Default.** Die Seite hat keine spanische Version. Planungsgespräche mit Javi laufen auf Spanisch, der Seiteninhalt niemals. Spanischer Copy-Text ist Entwurf und muss mit `data-i18n`-Keys nach DE/EN übersetzt werden.
 
 ## Erledigt
+
+- [x] **Liviana-Aufnahme nachgebessert** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht).
+  - **Gekürzt:** die ersten 2 s (Seite steht still, bevor der Chat aufgeht) in beiden Fassungen, sonst nichts; beide jetzt 51.2 s. Im Original liegt bei 2 s kein Schlüsselbild (die liegen bei 0, 9.3, 17.9 s ...), ein genauer Schnitt geht deshalb nur mit Neukodierung: `liviana-chat.mp4` ist jetzt aus Javis Original neu kodiert (H.264 CRF 20, 779 KB statt 917 KB, erstes Bild weicht im Mittel 0.13 von 255 vom Original bei 2 s ab). Das Original selbst liegt im Git-Verlauf (Commit `0e1b177`).
+  - **Handy-Fassung neu zugeschnitten**, ebenfalls aus dem Original: Das Chatfenster wurde an Einzelbildern gemessen, nicht geschätzt. Es steht von 4.5 s bis zum Ende unverändert bei x 677 bis 1056, y 213 bis 772 (380 × 560, oberer Rand ist der cyanfarbene Streifen, unterer Rand unter "Answers can contain errors."). Ausschnitt genau darauf, rundum 8 px Rand in Seitenfarbe `#080808`, ergibt 396 × 576 (H.264 CRF 22, 472 KB). Der Rand ist gefüllt statt aus dem Bild genommen, weil links neben dem Fenster Text der Seite steht. Ein erster Versuch zeigte trotzdem einen hellen Fleck am linken Rand: yuv420p rundet einen Ausschnitt bei x 677 auf 676, und diese Spalte trägt Text. Jetzt wird bei geraden Koordinaten (676, 212) geschnitten und die überzählige Randspalte und -zeile übermalt. Vor dem Öffnen des Chats (die ersten gut 2 s) zeigt der Ausschnitt naturgemäss die Seite an dieser Stelle mit der Katze.
+  - **CSS:** `.chat-video` auf dem Handy jetzt `aspect-ratio: 396 / 576` (vorher 404 / 700 des alten Ausschnitts, das hätte schwarze Streifen gegeben).
+  - **Standbilder** beide neu, am selben Moment wie vorher (jetzt 39.5 s: Lachs-Antwort, Eingabefeld leer).
+  - **Bildunterschrift** neu: "Ein echtes Gespräch mit Liviana, aufgenommen auf kettenki.com. Das Gespräch ist ungeschnitten." / "A real conversation with Liviana, recorded on kettenki.com. The conversation is unedited." (das Video ist am Anfang gekürzt, das Gespräch nicht).
+  - **Geprüft** mit Chrome headless ohne Cache, Blog und Fiche, 1440 px und 390 px, DE und EN: richtige Quelle und neues Standbild je Breite, Dauer 51.2 s, auf dem Handy 358 × 521 px ohne Streifen, Panel füllt das Bild, Text gut lesbar, Ränder nur Seitenfarbe (Helligkeit höchstens 46, das ist der Rand des Fensters selbst).
 
 - [x] **Gesprächsaufnahme mit Liviana im Blog-Post und in der Fiche** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht).
   - **Dateien:** Javis Aufnahme (53 s, ohne Ton, 1104 × 804, 917 KB) liegt **einmal** unter `vid/liviana/liviana-chat.mp4`, unverändert und nicht neu kodiert; beide Seiten verweisen darauf, wie bei KeepT (`vid/keept/`). Die zwei gleichen Kopien, die Javi unter `blog/vid/` und `portfolio/vid/liviana/` abgelegt hatte, sind weg. Standbild `img/liviana/liviana-chat-poster.jpg` bei 41.5 s: die Antwort zum Lieblingsfisch (Lachs), Eingabefeld leer.

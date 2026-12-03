@@ -3513,11 +3513,11 @@ body.theme-light .type-badge--prerelease {
 }
 
 /* Auf dem Handy wäre der Chat im ganzen Bild rund 4.5 px klein. Dort läuft
-   eine eigene, auf das Chatfenster zugeschnittene Fassung (404 × 700,
+   eine eigene, auf das Chatfenster zugeschnittene Fassung (396 × 576,
    <source media="(max-width: 600px)">), das Standbild tauscht js/main.js. */
 @media (max-width: 600px) {
   .chat-video {
-    aspect-ratio: 404 / 700;
+    aspect-ratio: 396 / 576;
   }
 }
 
