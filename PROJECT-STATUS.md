@@ -1,6 +1,6 @@
 # KettenKI — Project Status
 
-_Letzte Aktualisierung: 2026-11-27 (KeepT: Blog-Post und Fiche überarbeitet, hybrides OCR, Vorher/Nachher-Bilder; davor Blog-Post zu KeepT und Download-Seite `/keept`)_
+_Letzte Aktualisierung: 2026-12-03 (Gesprächsaufnahme mit Liviana im Blog-Post und in der Fiche; davor KeepT: Blog-Post und Fiche überarbeitet, hybrides OCR, Vorher/Nachher-Bilder)_
 
 > **Hinweis:** Dieses Dokument wird laufend aktualisiert, sobald sich am Projektstand etwas ändert. Bei jedem Fortschritt (erledigt, blockiert, neu offen) bitte hier nachführen, nicht nur in `SPEC.md`.
 
@@ -14,6 +14,13 @@ Bezieht sich auf `SPEC.md` (Portfolio, Blog & Chatbot).
 - **Sprachen: nur DE + EN, Deutsch als Default.** Die Seite hat keine spanische Version. Planungsgespräche mit Javi laufen auf Spanisch, der Seiteninhalt niemals. Spanischer Copy-Text ist Entwurf und muss mit `data-i18n`-Keys nach DE/EN übersetzt werden.
 
 ## Erledigt
+
+- [x] **Gesprächsaufnahme mit Liviana im Blog-Post und in der Fiche** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht).
+  - **Dateien:** Javis Aufnahme (53 s, ohne Ton, 1104 × 804, 917 KB) liegt **einmal** unter `vid/liviana/liviana-chat.mp4`, unverändert und nicht neu kodiert; beide Seiten verweisen darauf, wie bei KeepT (`vid/keept/`). Die zwei gleichen Kopien, die Javi unter `blog/vid/` und `portfolio/vid/liviana/` abgelegt hatte, sind weg. Standbild `img/liviana/liviana-chat-poster.jpg` bei 41.5 s: die Antwort zum Lieblingsfisch (Lachs), Eingabefeld leer.
+  - **Handy:** Im ganzen Bild stand der Chattext bei 390 px Breite rund 4.5 px gross, auch im Vollbild nicht lesbar. Deshalb auf Javis Entscheid eine zweite, abgeleitete Fassung `vid/liviana/liviana-chat-mobile.mp4` (Ausschnitt nur des Chatfensters, 404 × 700, H.264 CRF 24, 409 KB) mit eigenem Standbild `img/liviana/liviana-chat-poster-mobile.jpg`. Ausgeliefert über `<source media="(max-width: 600px)">`; das Standbild tauscht `js/main.js` (`data-poster-small`), weil `poster` kein `media` kennt. Dort etwa 12 px Schrift.
+  - **Einbau:** Blog direkt nach dem ersten Absatz der Einleitung als `.blog-figure` mit Bildunterschrift (`livianapost_video_caption`: "Ein echtes Gespräch mit Liviana, aufgenommen auf kettenki.com. Nichts geschnitten." / "A real conversation with Liviana, recorded on kettenki.com. Nothing edited."; die Aufnahme ist auch in der deutschen Fassung englisch). Fiche als Hauptmedium am Ende von *Kontext*, wie das Bild bei La Guitarrita (`.context-hero-img`). Beide: `controls muted playsinline preload="metadata"`, kein Autoplay, kein Loop, kein Einblenden (`.fade-in` ist in Post und Fiche ohnehin abgeschaltet). Neue Klasse `.chat-video` in `css/style.css` mit festem Seitenverhältnis. `aria-label` beschreibt das Gespräch, geteilter Key `liviana_video_label` (DE/EN).
+  - **Geprüft** lokal mit Chrome headless über das DevTools-Protokoll, ohne Cache: beide Seiten bei 1440 px und 390 px (mobil, DPR 3), je DE und EN. Richtige Quelle und richtiges Standbild je Breite, pausiert, Steuerelemente sichtbar, Opazität 1 ohne Übergang, Wiedergabe startet und läuft, kein waagrechtes Scrollen, Bildunterschrift und `aria-label` wechseln mit der Sprache. Auf keinem echten Gerät.
+  - **Zu beachten:** Livianas echte Antwort im Video spricht von Preis ("There's no set price list", "free to test", "pricing"). Das ist ihre Aussage im Gespräch, nicht Copy der Seite, und wurde nicht geschnitten.
 
 - [x] **Menü aufgeräumt, Startkarten gleich gross, Maskottchen der Sicherheitsanalyse** (2026-11-24, auf Javis Wunsch).
   - **Maskottchen:** Javis Bild `img/kettenki_cybersecurity.jpg` (1376×768) eng auf die Figur zugeschnitten und auf das Format der Geschwister gebracht: `img/ketten_security.webp`, 1024×1008, schwarzer Grund, WebP Qualität 80, 55 KB. Eingebaut auf der Startseite (der leere Kreis ist gefüllt) und auf `services.html` (`.product-mascot` wie Websites und Apps). Das JPEG-Original ist nicht im Repo (Regel: Originale ausserhalb).

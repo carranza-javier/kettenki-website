@@ -3495,6 +3495,32 @@ body.theme-light .type-badge--prerelease {
   margin: var(--spacing-md) 0;
 }
 
+/* Aufnahme eines Gesprächs mit Liviana (Blog-Post und Fiche). Volle Breite
+   der Spalte, Seitenverhältnis fest, damit beim Laden nichts springt. Kein
+   Einblenden: .blog-post und .product-detail schalten .fade-in ohnehin ab. */
+.chat-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1104 / 804;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: #0a0a0a;
+}
+
+.blog-figure .chat-video {
+  margin-bottom: var(--spacing-xs, 0.5rem);
+}
+
+/* Auf dem Handy wäre der Chat im ganzen Bild rund 4.5 px klein. Dort läuft
+   eine eigene, auf das Chatfenster zugeschnittene Fassung (404 × 700,
+   <source media="(max-width: 600px)">), das Standbild tauscht js/main.js. */
+@media (max-width: 600px) {
+  .chat-video {
+    aspect-ratio: 404 / 700;
+  }
+}
+
 .keept-download {
   text-align: center;
   margin: var(--spacing-lg) 0;

@@ -101,6 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.fade-in').forEach(el => {
     (el.closest('.offer') ? lateObserver : observer).observe(el);
   });
+
+  // Videos mit einer schmalen Fassung fürs Handy (<source media="(max-width:
+  // 600px)">, z. B. das Gespräch mit Liviana) brauchen dort auch das passende
+  // Standbild. Das poster-Attribut kennt kein media, darum hier. Gleiche
+  // Grenze wie die source, ausgewertet beim Laden wie diese.
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    document.querySelectorAll('video[data-poster-small]').forEach(v => {
+      v.poster = v.dataset.posterSmall;
+    });
+  }
   
   // Der Parallax-Effekt des Kopfbereichs ist entfallen. Er verschob den
   // Kopfbereich beim Scrollen um die halbe Strecke nach unten, was so lange
