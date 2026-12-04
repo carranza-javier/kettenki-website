@@ -1,6 +1,6 @@
 # KettenKI — Project Status
 
-_Letzte Aktualisierung: 2026-12-03 (Liviana-Post hat einen neuen Titel; davor Liviana-Aufnahme gekürzt und Handy-Fassung neu zugeschnitten)_
+_Letzte Aktualisierung: 2026-12-04 (Liviana-Fiche: Architekturtext neu, nummeriertes Diagramm aus dem Blog; davor neuer Titel des Liviana-Posts)_
 
 > **Hinweis:** Dieses Dokument wird laufend aktualisiert, sobald sich am Projektstand etwas ändert. Bei jedem Fortschritt (erledigt, blockiert, neu offen) bitte hier nachführen, nicht nur in `SPEC.md`.
 
@@ -14,6 +14,13 @@ Bezieht sich auf `SPEC.md` (Portfolio, Blog & Chatbot).
 - **Sprachen: nur DE + EN, Deutsch als Default.** Die Seite hat keine spanische Version. Planungsgespräche mit Javi laufen auf Spanisch, der Seiteninhalt niemals. Spanischer Copy-Text ist Entwurf und muss mit `data-i18n`-Keys nach DE/EN übersetzt werden.
 
 ## Erledigt
+
+- [x] **Liviana-Fiche, Abschnitt Architektur neu** (2026-12-04, auf Javis Wunsch, auf seine Anweisung committet und gepusht).
+  - **Vorher gegen den Code geprüft** (`kettenki-liviana/src/liviana/service.py`, `reply()`, nur gelesen): Reihenfolge ist Limit pro Besucher (`register_message`, 20 pro Minute, pro Sitzung bzw. bei der ersten Nachricht pro IP), dann **Verlauf** (`recent_turns`), dann **Inhalt** (`content.load()`, Cache 300 s), dann Tageszähler atomar (`ADD` mit `ConditionExpression`) direkt vor Bedrock, dann Speichern mit gekürztem Fenster und TTL. Javis Entwurf und das Blog-Diagramm hatten Inhalt (2) vor Verlauf (3); Javi hat das SVG selbst korrigiert, der Text folgt jetzt dem Code. Ausserdem stand im Entwurf, die API nehme "nur Anfragen von kettenki.com an". Das stimmt nicht: Es gibt nur CORS (`Access-Control-Allow-Origin`), weder API Gateway noch Lambda weisen fremde Herkunft ab, `curl` kommt durch. Formulierung jetzt "lässt per CORS nur Browser von kettenki.com zu" / "through CORS, only lets browsers call it from kettenki.com".
+  - **Text:** drei Absätze unter dem Diagramm (`livianapf_architecture_1` bis `_3`, `_3` neu), DE/EN; der Satz über dem Diagramm bleibt.
+  - **Diagramm:** Die Fiche zeigt jetzt dasselbe nummerierte Diagramm wie der Blog-Post (`../blog/img/liviana/liviana-architecture.svg`, farbige Bereiche, Schritte 1 bis 5). Das alte, unnummerierte `portfolio/img/liviana/liviana-architecture.svg` ist gelöscht, damit es nur noch eine Fassung gibt. Alt-Text `livianapf_alt_architecture` DE/EN beschreibt Bereiche und Schritte.
+  - **Blog:** Javis neues PNG für `og:image` ist 1920 × 1592; `og:image:width/height` entsprechend nachgezogen (vorher 1200 × 995).
+  - **Geprüft** mit Chrome headless ohne Cache, Fiche bei 1440 und 390 px, DE und EN: Diagramm lädt, Höhe passt zum Seitenverhältnis (ein erster Versuch mit `width`/`height`-Attributen ergab einen 796 px hohen Kasten, weil `.architecture-block img` kein `height: auto` hat; Attribute wieder entfernt), Texte und Alt-Text wechseln mit der Sprache, kein waagrechtes Scrollen.
 
 - [x] **Liviana-Post neu betitelt** (2026-12-03, auf Javis Wunsch, auf seine Anweisung committet und gepusht). DE "Meine Website hat jetzt eine Katze. Sie beantwortet Fragen.", EN "My website has a cat now. She answers questions." (vorher "Ein Nachmittag, null Zeilen Code ..."). Geändert: Key `livianapost_title` (DE/EN, trägt H1 des Posts und den Eintrag in `blog/index.html`), der deutsche Rückfalltext in beiden HTML-Dateien, `<title>` (deutsch, wird wie bei allen Posts nicht übersetzt) und `og:title` (englisch, wie bei den anderen Posts). Ein `twitter:title` gibt es auf keinem Blog-Post, keiner wurde ergänzt. URL `liviana-chatbot`, Untertitel und Beschreibung unverändert. Geprüft mit Chrome headless in DE und EN bei 1440 und 390 px, Post und Blog-Index, kein waagrechtes Scrollen.
 
